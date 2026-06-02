@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prototype Sistem Pakar Diagnosis Kerusakan Laptop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="badge">Prototype Expert System</p>
+      <h1>Sistem Pakar Diagnosis Kerusakan Laptop</h1>
+      <p class="subtitle">
+        Prototype ini membantu teknisi pemula menentukan kemungkinan kerusakan laptop berdasarkan gejala yang dipilih.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="section-title">
+        <span>1</span>
+        <div>
+          <h2>Data Pengguna / Kasus</h2>
+          <p>Isi informasi singkat agar hasil diagnosis lebih mudah ditelusuri.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <label>
+          Nama
+          <input id="technician" type="text" placeholder="Contoh: Firman" />
+        </label>
+        <label>
+          Merek / Model Laptop
+          <input id="device" type="text" placeholder="Contoh: ASUS X441U" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>2</span>
+        <div>
+          <h2>Pilih Gejala</h2>
+          <p>Pilih satu atau beberapa gejala yang terlihat pada laptop.</p>
+        </div>
+      </div>
+
+      <div id="symptomList" class="symptom-list"></div>
+
+      <div class="actions">
+        <button id="diagnoseBtn">Proses Diagnosis</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+      </div>
+    </section>
+
+    <section class="card result-card">
+      <div class="section-title">
+        <span>3</span>
+        <div>
+          <h2>Hasil Diagnosis</h2>
+          <p>Sistem menampilkan kemungkinan kerusakan, tingkat keyakinan, dan alasan.</p>
+        </div>
+      </div>
+
+      <div id="resultBox" class="empty-state">
+        Pilih gejala terlebih dahulu, lalu klik <strong>Proses Diagnosis</strong>.
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>4</span>
+        <div>
+          <h2>Knowledge Base</h2>
+          <p>Contoh aturan sistem pakar yang digunakan oleh prototype.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode Rule</th>
+              <th>Kondisi Gejala</th>
+              <th>Kesimpulan</th>
+              <th>Rekomendasi</th>
+            </tr>
+          </thead>
+          <tbody id="ruleTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Prototype dibuat untuk tugas Mini-ESDLC Expert System.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
